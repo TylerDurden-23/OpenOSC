@@ -168,12 +168,17 @@ void test_decimated_noise_is_no_peak() {
     TEST_ASSERT_EQUAL_UINT(700,peak(Hann,Shown,8));
 }
 
-// Full rate: Nyquist is a bin like the others.
+// A tone at or next to Nyquist, in either phase: it is still the peak, within a bin (the last is left out).
 void test_a_tone_at_nyquist() {
     static double x[Count];
-    for (unsigned i=0;i<Count;++i) x[i]=(20*((i&1) ? -1 : 1)+5*std::sin(2*Pi*300.3*i/Count))*weight(Hann,i);
-    transform(Hann,x);
-    TEST_ASSERT_EQUAL_UINT(1024,peak(Hann));
+    for (double bin : {1023.,1023.6,1024.})
+        for (double phase : {0.,Pi/2,Pi/3}) {
+            for (unsigned i=0;i<Count;++i) x[i]=(20*std::cos(2*Pi*bin*i/Count+phase)+5*std::sin(2*Pi*300.3*i/Count))*weight(Hann,i);
+            transform(Hann,x);
+            const unsigned p=peak(Hann);
+            if (bin==1024. && phase==Pi/2) continue; // sin at Nyquist samples as zero.
+            TEST_ASSERT_TRUE_MESSAGE(p>=1022,"the Nyquist tone");
+        }
 }
 
 void test_a_sine_next_to_nyquist() {

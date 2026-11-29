@@ -54,14 +54,12 @@ unsigned SpectrumPeak::find(const float *amplitude,unsigned bins,unsigned window
     for (unsigned k=1;k<first;++k) response.next();
     const double offset=2*amplitude[0]/windowGain(window,count,0); // The offset's leak a unit of |W(k)|.
     unsigned peak=0;
-    // Decimation's correction lifts the band edge; at full rate the Nyquist bin is not doubled, like bin 0.
-    const unsigned end=step>1 ? bins-1 : bins;
-    const auto at=[&](unsigned k) { return step<2 && k==count/2 ? 2*amplitude[k] : amplitude[k]; };
-    for (unsigned k=first;k<end;++k) {
-        const float a=at(k),left=k==first ? lobe[k-2] : at(k-1),raw=a*response.next();
-        if (a>skirt*std::min(1.f,Reach[window]/float(k)) && a>left && (k+1==bins || a>=at(k+1)) &&
-            (!peak || a>at(peak)) && raw>noise && raw>2*offset*windowGain(window,count,k)) peak=k;
+    // Not the last bin: decimation's correction lifts the band edge; at full rate a tone and its image meet there.
+    for (unsigned k=first;k+1<bins;++k) {
+        const float a=amplitude[k],left=k==first ? lobe[k-2] : amplitude[k-1],raw=a*response.next();
+        if (a>skirt*std::min(1.f,Reach[window]/float(k)) && a>left && a>=amplitude[k+1] &&
+            (!peak || a>amplitude[peak]) && raw>noise && raw>2*offset*windowGain(window,count,k)) peak=k;
     }
-    return peak && at(peak)>beyond ? peak : 0;
+    return peak && amplitude[peak]>beyond ? peak : 0;
 }
 } // namespace openosc::scope
