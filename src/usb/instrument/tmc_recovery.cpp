@@ -86,7 +86,7 @@ void TmcRecovery::poll(Port &port, Target &target, uint32_t generation) {
         if (!nakHeld_) { port.request(true); nakHeld_ = true; lookedAt_ = port.milliseconds(); watched_ = 0; return; }
         // Effective: packets received before it are in memory. Their DataOut may still be
         // pending behind this critical section: act only on a later poll.
-        if (port.effective()) { phase_ = Phase::Fence; lookedAt_ = port.milliseconds(); watched_ = 0; return; } // The fence gets its own budget.
+        if (port.effective()) { phase_ = Phase::Fence; return; }
         break;
     case Phase::Fence:
         if (!port.completionPending()) { phase_ = Phase::Act; break; }

@@ -70,6 +70,20 @@ void test_slow_pass_while_a_completion_is_pending() {
     TEST_ASSERT_EQUAL_UINT8(TmcRecovery::Success, check(recovery));
 }
 
+// The NAK requested in the background pass (a fresh time), then polled by the main pass with
+// the older time taken at its start.
+void test_an_earlier_pass_time_after_the_request_is_not_a_timeout() {
+    TmcRecovery recovery; FakePort port; FakeTarget target;
+    clear(recovery, port, target);
+    port.ms -= 12;
+    recovery.poll(port, target, 0);
+    TEST_ASSERT_EQUAL_UINT8(TmcRecovery::Pending, check(recovery));
+    port.effectiveNak = true; port.ms += 13;
+    recovery.poll(port, target, 0); // Fence.
+    recovery.poll(port, target, 0); // Act.
+    TEST_ASSERT_EQUAL_UINT8(TmcRecovery::Success, check(recovery));
+}
+
 void test_a_nak_that_never_takes_effect_still_fails() {
     TmcRecovery recovery; FakePort port; FakeTarget target;
     clear(recovery, port, target);
@@ -99,12 +113,14 @@ void test_slow_passes_fail_a_stuck_nak_after_two_late_looks() {
 void test_a_completion_that_stays_pending_fails_in_the_fence() {
     TmcRecovery recovery; FakePort port; FakeTarget target;
     clear(recovery, port, target);
-    port.effectiveNak = true; port.completion = true; port.ms += 9;
-    recovery.poll(port, target, 0); // Fence, with its own budget.
-    for (unsigned i = 0; i < 9; ++i) { port.ms += 1; recovery.poll(port, target, 0); }
+    port.ms += 4;
+    recovery.poll(port, target, 0);
+    port.effectiveNak = true; port.completion = true;
+    recovery.poll(port, target, 0); // Fence. The budget is shared with the drain.
+    for (unsigned i = 0; i < 5; ++i) { port.ms += 1; recovery.poll(port, target, 0); }
     TEST_ASSERT_EQUAL_UINT8(TmcRecovery::Pending, check(recovery));
     port.ms += 1;
-    recovery.poll(port, target, 0);
+    recovery.poll(port, target, 0); // 10 ms watched.
     TEST_ASSERT_EQUAL_UINT8(TmcRecovery::Failed, check(recovery));
     TEST_ASSERT_FALSE(port.nak);
 }
@@ -143,6 +159,7 @@ int main() {
     UNITY_BEGIN();
     RUN_TEST(test_slow_pass_before_the_nak_takes_effect);
     RUN_TEST(test_slow_pass_while_a_completion_is_pending);
+    RUN_TEST(test_an_earlier_pass_time_after_the_request_is_not_a_timeout);
     RUN_TEST(test_a_nak_that_never_takes_effect_still_fails);
     RUN_TEST(test_slow_passes_fail_a_stuck_nak_after_two_late_looks);
     RUN_TEST(test_a_completion_that_stays_pending_fails_in_the_fence);

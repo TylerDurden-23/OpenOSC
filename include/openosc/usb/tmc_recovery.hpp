@@ -22,8 +22,8 @@ namespace openosc::usb {
 // While a split works, the pipe holds the TMC directions it affects (holdsBulkOut/In): no
 // input is fed or dispatched, no OUT buffer re-armed, no new IN data generated. epoch()
 // changes on every accepted INITIATE.
-// A NAK not effective, or then a completion still pending, for NakTimeoutMs of watched time in
-// that phase (each poll counts at most NakGapMs since the last) fails closed: the NAK is released, CHECK
+// A NAK not effective (or a completion still pending) for NakTimeoutMs of watched time (each
+// poll counts at most NakGapMs since the last) fails closed: the NAK is released, CHECK
 // answers STATUS_FAILED and the TMC pipe stays held (OUT halted, nothing re-armed or
 // generated) until a CLEAR succeeds or the bus is reset/reconfigured.
 class TmcRecovery {
