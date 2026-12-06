@@ -61,7 +61,7 @@ bool PlotJson::parse(JsonObjectConst object, plot::Options &output) {
     o.spectrum.thd = false;
     o.squareGrid = false;        // GitHub #223: written only when on; a plot without it has the 10 x 8 grid.
     o.counter.decimals = plot::CounterOptions::AutoDecimals; // GitHub #229: written only when not Auto.
-    for (auto &c : o.channels) c.densityDuration = 0; // Older plots use Auto.
+    for (auto &c : o.channels) { c.densityDuration = 0; c.filter = scope::LowPassFilter::Off; } // Older plots use Auto/Off.
     static constexpr const char *modes[] = {"yt", "xy","fft","yt_fft"}, *styles[] = {"vectors", "points", "envelope"};
     static constexpr const char *grids[] = {"full", "major", "axes", "none"},
                                 *math[] = {"off", "add", "subtract"};
@@ -126,6 +126,13 @@ bool PlotJson::parse(JsonObjectConst object, plot::Options &output) {
             uint16_t densityMs = 0;
             if (!integer(input, "density_duration_ms", densityMs)) return false;
             c.densityDuration = uint8_t(plot::DensityDuration::choice(densityMs));
+            uint32_t lowPassHz = 0;
+            if (!integer(input, "low_pass_hz", lowPassHz)) return false;
+            if (lowPassHz) {
+                c.filter = scope::LowPassFilter::Count;
+                for (unsigned k = 1; k < unsigned(scope::LowPassFilter::Count); ++k)
+                    if (scope::CurrentProbe::FilterCutoffHz[k] == lowPassHz) { c.filter = scope::LowPassFilter(k); break; }
+            }
             if (input.containsKey("grade_color")) {
                 if (!input["grade_color"].is<const char *>()) return false;
                 const uint8_t swatch = ColorCatalog::byKey(input["grade_color"].as<const char *>());

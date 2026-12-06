@@ -1711,6 +1711,10 @@
         "msg_language_fonts_missing": {
             "full": "Polices de langue absentes ; installer le micrologiciel .OSC via Recovery",
             "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
-        }
+        },
+        "probe_unit": "Unite",
+        "probe_turns": "Tours",
+        "probe_zero_offset": "Decalage zero",
+        "channel_low_pass": "Filtre passe-bas"
     }
 }

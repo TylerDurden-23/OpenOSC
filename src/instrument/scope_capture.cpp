@@ -29,7 +29,9 @@ bool DataAccess::validateScope(const ScopeRequest &r) const {
     for (unsigned c = 0; c < 2; ++c)
         if (!r.probeNumerator[c] || !r.probeDenominator[c] || r.frontend.range[c] > 10 ||
             r.frontend.position[c] < 0 || r.frontend.position[c] > 160 ||
-            unsigned(r.frontend.coupling[c]) > 1)
+            unsigned(r.frontend.coupling[c]) > 1 || unsigned(r.probeUnit[c]) > 1 ||
+            r.probeZeroDeciCodes[c] < scope::CurrentProbe::MinZeroDeciCodes ||
+            r.probeZeroDeciCodes[c] > scope::CurrentProbe::MaxZeroDeciCodes)
             return false;
     return r.frontend.enabled[0] || r.frontend.enabled[1];
 }

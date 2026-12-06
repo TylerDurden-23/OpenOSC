@@ -174,6 +174,7 @@ void ScopeFooter::readoutPanel(unsigned p) {
             }
         }
         item.kind = kind;
+        item.amps = model_ && model_->metadata().channels[c].amps();
         if (held_[p][k].kind == kind && heldChannel_[p] == c) item.prefer = held_[p][k].prefix;
     }
     heldChannel_[p] = c;
@@ -215,8 +216,11 @@ void ScopeFooter::scalesPage() {
         else {
             const auto scale = plot::DisplayScale::channel(channel, model_->options().channels[c]);
             plot::DisplayScale::probe(channel, probe, sizeof probe);
-            char tag[40];
-            std::snprintf(tag, sizeof tag, "%sCH%u %s %s%s", xy ? (c ? "Y " : "X ") : "", view_.number(c), plot::DisplayScale::coupling(channel), probe, xy ? "" : samples(*model_, c));
+            const char *lp = scope::CurrentProbe::filterShortLabel(model_->options().channels[c].filter);
+            char tag[48];
+            std::snprintf(tag, sizeof tag, "%sCH%u %s %s%s%s%s", xy ? (c ? "Y " : "X ") : "", view_.number(c),
+                          plot::DisplayScale::coupling(channel), probe, xy ? "" : samples(*model_, c),
+                          *lp ? " " : "", lp);
             ReadoutText::fit(tag, true, scale.perDivision, scale.unit, Layout::TextWidth, text, sizeof text);
         }
         panels_[p].add(0, text, color);

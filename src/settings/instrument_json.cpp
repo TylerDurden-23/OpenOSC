@@ -462,6 +462,12 @@ bool InstrumentJson::parse(JsonObjectConst scope, JsonObjectConst meter, Prefere
             if (!boolean(channel, "enabled", s.enabled[c]) || !choice(channel, "coupling", s.coupling[c], couplings) ||
                 !number(channel, "position", s.position[c]) || !number(channel, "probe_numerator", s.probeNumerator[c]) ||
                 !number(channel, "probe_denominator", s.probeDenominator[c])) return false;
+            static constexpr const char *probeUnits[] = {"V", "A"};
+            if (!choice(channel, "probe_unit", s.probeUnit[c], probeUnits)) return false;
+            if (channel.containsKey("probe_zero_deci_codes")) {
+                if (!channel["probe_zero_deci_codes"].is<int16_t>()) return false;
+                s.probeZeroDeciCodes[c] = channel["probe_zero_deci_codes"].as<int16_t>();
+            }
         }
     }
     if (scope.containsKey("trigger")) {
@@ -525,6 +531,8 @@ void InstrumentJson::encode(JsonObject scope, JsonObject meter, const Preference
         channel["enabled"] = bool(s.enabled[c]); channel["coupling"] = couplings[s.coupling[c]];
         channel["position"] = s.position[c]; channel["probe_numerator"] = s.probeNumerator[c];
         channel["probe_denominator"] = s.probeDenominator[c];
+        if (s.probeUnit[c]) channel["probe_unit"] = "A";
+        if (s.probeZeroDeciCodes[c]) channel["probe_zero_deci_codes"] = s.probeZeroDeciCodes[c];
     }
     auto trigger = scope.createNestedObject("trigger");
     trigger["source"] = s.triggerSource; trigger["edge"] = edges[s.triggerEdge];

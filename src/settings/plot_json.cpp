@@ -63,6 +63,7 @@ void PlotJson::encode(JsonObject root, const plot::Options &o) {
         item["grade"] = grades[unsigned(c.grade) % 3];
         if (c.gradeColor != plot::ChannelOptions::InheritColor) item["grade_color"] = ColorCatalog::swatch(c.gradeColor).key;
         if (c.densityDuration) item["density_duration_ms"] = c.densityDurationMs();
+        if (c.filter != scope::LowPassFilter::Off) item["low_pass_hz"] = scope::CurrentProbe::cutoffHz(c.filter);
     }
     auto cursor = root.createNestedObject("cursors");
     const auto &c = o.cursors;

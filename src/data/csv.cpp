@@ -147,9 +147,10 @@ size_t Csv::scopeMetadata(const scope::FrameMetadata &m, char *output, size_t ca
             output + used, capacity - used,
             "# ch%u: "
             "enabled=%u,mV_div=%lu,probe=%lu/"
-            "%lu,coupling=%s,calibrated=%u,cal_crc=%04X,volts_code=%s,zero_code=%s,analog_position=%d\r\n",
+            "%lu,unit=%s,coupling=%s,calibrated=%u,cal_crc=%04X,volts_code=%s,zero_code=%s,analog_position=%d\r\n",
             channel + 1, unsigned(c.enabled), static_cast<unsigned long>(c.millivoltsPerDivision),
             static_cast<unsigned long>(c.probeNumerator), static_cast<unsigned long>(c.probeDenominator),
+            c.unit(),
             c.coupling == scope::Coupling::Dc ? "DC" : "AC", unsigned(c.calibrated),
             unsigned(c.calibrationCrc), scale, zero, int(c.analogPosition));
         if (length <= 0 || size_t(length) >= capacity - used)

@@ -136,7 +136,10 @@
             "short": "Вліво в меню"
         },
         "settings_swap_ch1_ch2": "Поміняти CH1/CH2",
-        "settings_adjustment_popups": {"full": "Спливаючі значення налаштування", "short": "Спливаючі значення"},
+        "settings_adjustment_popups": {
+            "full": "Спливаючі значення налаштування",
+            "short": "Спливаючі значення"
+        },
         "settings_scope_shortcuts": {
             "full": "Швидкі клавіші осцилографа",
             "short": "Клавіші осцилографа"
@@ -1803,6 +1806,10 @@
         "generator_fault_underrun": "Генератор зупинено: буфер ЦАП спорожнів",
         "generator_fault_transfer": "Генератор зупинено: помилка передавання DMA",
         "generator_fault_limit": "Генератор вимкнено: частота вища за межу ЦАП для цього такту",
-        "msg_language_fonts_missing": "Шрифти мови не знайдено; встановіть прошивку .OSC у Recovery"
+        "msg_language_fonts_missing": "Шрифти мови не знайдено; встановіть прошивку .OSC у Recovery",
+        "probe_unit": "Одиниця",
+        "probe_turns": "Витки",
+        "probe_zero_offset": "Зміщення нуля",
+        "channel_low_pass": "Фільтр НЧ"
     }
 }

@@ -13,10 +13,13 @@ scope::ChannelMetadata ChannelScale::describe(const ScopeCalibration &calibratio
     channel.millivoltsPerDivision = scope::VoltageRanges::millivolts(request.frontend.range[c]);
     channel.probeNumerator = request.probeNumerator[c];
     channel.probeDenominator = request.probeDenominator[c];
+    channel.probeUnit = request.probeUnit[c];
     channel.calibrationCrc = calibration.factory().crc();
     channel.calibrated = calibration.scale(c, physicalRange, request.frontend.position[c], channel.voltsPerCode, channel.zeroCode, displayGain);
     if (softwareAllowed)
         channel.zeroCode += calibration.softwareZero(softwareZero, c, physicalRange, request.frontend.position[c]);
+    if (request.probeUnit[c] == scope::ProbeUnit::Amps)
+        channel.zeroCode += request.probeZeroDeciCodes[c] / 10.0;
     return channel;
 }
 } // namespace openosc::calibration

@@ -27,6 +27,8 @@ ScopeRequest InstrumentState::scope(const Preferences &p) {
         request.frontend.position[c] = p.scope.position[c];
         request.probeNumerator[c] = p.scope.probeNumerator[c];
         request.probeDenominator[c] = p.scope.probeDenominator[c];
+        request.probeUnit[c] = scope::ProbeUnit(p.scope.probeUnit[c]);
+        request.probeZeroDeciCodes[c] = p.scope.probeZeroDeciCodes[c];
     }
     request.followChannels(); // A file may name a trigger source that is switched off.
     return request;
@@ -49,6 +51,8 @@ void InstrumentState::capture(const ScopeRequest &r, Preferences &p) {
         p.scope.enabled[c] = r.frontend.enabled[c]; p.scope.coupling[c] = unsigned(r.frontend.coupling[c]);
         p.scope.position[c] = r.frontend.position[c]; p.scope.probeNumerator[c] = r.probeNumerator[c];
         p.scope.probeDenominator[c] = r.probeDenominator[c];
+        p.scope.probeUnit[c] = uint8_t(r.probeUnit[c]);
+        p.scope.probeZeroDeciCodes[c] = r.probeZeroDeciCodes[c];
     }
 }
 void InstrumentState::capture(const generator::Settings &actual, Preferences &prefs_) {

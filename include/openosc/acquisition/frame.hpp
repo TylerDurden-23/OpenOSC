@@ -1,6 +1,7 @@
 #pragma once
 #include "openosc/data/status.hpp"
 #include "openosc/acquisition/adc_bus_glitch.hpp"
+#include "openosc/acquisition/current_probe.hpp"
 #include "openosc/acquisition/interleave_match.hpp"
 #include <cstddef>
 
@@ -37,8 +38,11 @@ struct ChannelMetadata {
     double voltsPerCode = 0, zeroCode = 0;
     uint16_t calibrationCrc = 0;
     Coupling coupling = Coupling::Dc;
+    ProbeUnit probeUnit = ProbeUnit::Volts;
     int16_t analogPosition = 80; // Screen line 0..160 the analog zero was set to for this record.
     bool enabled = true, calibrated = false;
+    bool amps() const { return probeUnit == ProbeUnit::Amps; }
+    const char *unit() const { return amps() ? "A" : "V"; }
     // A signed code at the probe tip: (code - zero) * volts per code * probe; false uncalibrated.
     bool volts(int16_t code, double &output) const;
 };

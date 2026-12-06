@@ -31,8 +31,10 @@ struct ScopePreferences {
     uint16_t triggerVideoLine = 1; // The Video trigger's line (GitHub #82), in the padding before `measurements`.
     scope::ReadoutSelection measurements;
     uint32_t runMode = 0; // Index into RunModes.
-    uint32_t rollAuto=1;
-    uint32_t longerRecord = 1;
+    bool rollAuto = true;
+    bool longerRecord = true;
+    uint8_t probeUnit[2] = {0, 0}; // scope::ProbeUnit (0 = V, 1 = A)
+    int16_t probeZeroDeciCodes[2] = {0, 0}; // Software DC zero offset in tenths of an ADC code (Amps mode)
     // InterleaveMode: Off/On/Auto. Defaults: ZT706S Auto (its factory rule), ZT703S Off (Auto: MKR's rule).
     uint32_t interleave = board::Current::Features.adcInterleave ? 2 : 0;
     // A service choice (FactoryRecordPolicy: 0 auto, 1 long, 2 compact, 3 mkr) for reading the factory record

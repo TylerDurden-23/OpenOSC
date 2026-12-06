@@ -58,9 +58,11 @@ void Painter::cursors() {
                                    : SpectrumLabels::Pair{{w - 14, ya}, {w - 14, yb}};
         cursorLine(CursorLine::LevelA, "a", 0, a, w, a, tags.a.x, tags.a.y);
         cursorLine(CursorLine::LevelB, "b", 0, b, w, b, tags.b.x, tags.b.y);
+        const bool amps = !spectrum && c.channel < 2 && model_.metadata().channels[c.channel].amps();
         Format::quantity(readout.decibelsValid ? readout.deltaDecibels : readout.voltsValid ? readout.deltaVolts : readout.deltaCodes,
-                         readout.decibelsValid ? "dB" : readout.voltsValid ? "V" : "cnt", values[0], sizeof values[0]);
-        std::snprintf(textBuffer, sizeof textBuffer, "%s %s", readout.decibelsValid ? "dL" : readout.voltsValid ? "dV" : "dC", values[0]);
+                         readout.decibelsValid ? "dB" : readout.voltsValid ? (amps ? "A" : "V") : "cnt", values[0], sizeof values[0]);
+        std::snprintf(textBuffer, sizeof textBuffer, "%s %s",
+                      readout.decibelsValid ? "dL" : readout.voltsValid ? (amps ? "dI" : "dV") : "dC", values[0]);
         readoutText(textBuffer, palette_.cursor);
     }
 }

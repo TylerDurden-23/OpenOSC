@@ -21,6 +21,7 @@ bool Options::valid() const {
             !std::isfinite(c.heldMillivoltsAtTip) || c.heldMillivoltsAtTip < 0 || unsigned(c.grade) > 2 ||
             (c.gradeColor != ChannelOptions::InheritColor && c.gradeColor >= 16) ||
             c.densityDuration >= DensityDuration::Count ||
+            c.filter >= scope::LowPassFilter::Count ||
             c.brightness < Brightness::LowestTrace || c.brightness > Brightness::Full)
             return false;
     const auto &c = cursors;
@@ -52,7 +53,7 @@ bool Options::sameTransform(const Options &b) const {
         const auto &y = b.channels[i];
         if (x.positionPermille != y.positionPermille || x.gainPercent != y.gainPercent ||
             x.invert != y.invert || x.visible != y.visible || x.heldMillivoltsAtTip != y.heldMillivoltsAtTip ||
-            x.graded() != y.graded())
+            x.graded() != y.graded() || x.filter != y.filter)
             return false;
     }
     return true;

@@ -1,5 +1,6 @@
 #include "openosc/settings/instrument_preferences.hpp"
 #include "openosc/settings/run_mode.hpp"
+#include "openosc/acquisition/current_probe.hpp"
 #include "openosc/acquisition/measurements.hpp"
 #include "openosc/acquisition/probe_attenuation.hpp"
 
@@ -12,11 +13,13 @@ bool ScopePreferences::valid() const {
         triggerMinimumNs < scope::TriggerSettings::MinimumNs || triggerMinimumNs > scope::TriggerSettings::MaximumNs ||
         triggerMaximumNs < scope::TriggerSettings::MinimumNs || triggerMaximumNs > scope::TriggerSettings::MaximumNs ||
         !measurements.valid() ||
-        runMode>=RunModeCount || rollAuto>1 || longerRecord > 1 || interleave>(board::Current::Features.interleaveControl() ? 2U : 1U) ||
+        runMode>=RunModeCount || interleave>(board::Current::Features.interleaveControl() ? 2U : 1U) ||
         factoryRecordFormat>3 || !arrangement.valid() || !appearance.valid() || !decoder.valid() || !keys.valid()) return false;
     for (unsigned c = 0; c < 2; ++c)
         if (enabled[c] > 1 || coupling[c] > 1 || position[c] > 160 || !probeNumerator[c] ||
-            probeNumerator[c] > scope::ProbeAttenuation::MaximumNumerator || !probeDenominator[c] || probeDenominator[c] > 1000) return false;
+            probeNumerator[c] > scope::ProbeAttenuation::MaximumNumerator || !probeDenominator[c] || probeDenominator[c] > 1000 ||
+            probeUnit[c] > 1 || probeZeroDeciCodes[c] < scope::CurrentProbe::MinZeroDeciCodes ||
+            probeZeroDeciCodes[c] > scope::CurrentProbe::MaxZeroDeciCodes) return false;
     return true;
 }
 } // namespace openosc

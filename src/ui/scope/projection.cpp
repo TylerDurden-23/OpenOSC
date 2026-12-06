@@ -1,8 +1,11 @@
 #include "openosc/ui/scope/source.hpp"
+#include "openosc/dsp/low_pass.hpp"
 #include "openosc/ui/scope/column_cache.hpp"
+#include "openosc/ui/scope/display_scale.hpp"
 #include "openosc/ui/scope/math_scale.hpp"
 #include "openosc/ui/scope/trigger_phase.hpp"
 #include <algorithm>
+#include <cmath>
 #include <optional>
 
 namespace openosc::plot {
@@ -49,6 +52,23 @@ struct Bucket {
 // one projectTime(). Scratch in DTCM .bss (the linker keeps the stack's 48 KiB beside it), not in
 // Storage: the AXI SRAM that shares the capture arena has no room left.
 int16_t means[3][MaximumWidth];
+// Applies zero-phase Butterworth LPF to one channel's column means (stored in means[c] as Q8 codes,
+// with Missing as invalid sentinel) using a temporary stack buffer so DTCM .bss does not grow.
+[[gnu::noinline]] void filterChannelColumns(int16_t (&colQ8)[MaximumWidth], unsigned width,
+                                            unsigned start, unsigned end, double cutoffHz, double colRateHz) {
+    float buf[MaximumWidth];
+    const unsigned len = end - start;
+    float lastGood = float(colQ8[start]);
+    for (unsigned i = 0; i < len; ++i) {
+        if (colQ8[start + i] != Missing) lastGood = float(colQ8[start + i]);
+        buf[i] = lastGood;
+    }
+    dsp::LowPassBiquad::filterZeroPhase(buf, len, cutoffHz, colRateHz);
+    for (unsigned i = 0; i < len; ++i) {
+        if (colQ8[start + i] != Missing)
+            colQ8[start + i] = int16_t(std::clamp<int32_t>(int32_t(std::lround(buf[i])), -32767, 32512));
+    }
+}
 } // namespace
 bool Model::projectTime(const scope::FrameView &frame, bool fresh, uint32_t now, const ColumnCache *cache) {
     Source source(frame, options_, statistics_);
@@ -210,6 +230,9 @@ bool Model::projectTime(const scope::FrameView &frame, bool fresh, uint32_t now,
         }
         return !drawn || drawAt >= end || addRange(drawAt, end, drawn);
     };
+    for (unsigned c = 0; c < 2; ++c)
+        if (options_.channels[c].filter != scope::LowPassFilter::Off)
+            for (unsigned x = 0; x < viewport_.width; ++x) means[c][x] = Missing;
     // Compute each shared column boundary once.
     std::optional<Viewport::Columns> columns;
     if (aggregate) columns.emplace(viewport_, 0, metadata.samples);
@@ -250,7 +273,9 @@ bool Model::projectTime(const scope::FrameView &frame, bool fresh, uint32_t now,
                 mathSum += b.sum;
                 mathPoints += b.count;
             }
-            if (options_.averaging > 1) {
+            if (c < 2 && options_.channels[c].filter != scope::LowPassFilter::Off) {
+                means[c][x] = int16_t(std::clamp<int32_t>(int32_t(b.sum / b.count), -32767, 32512));
+            } else if (options_.averaging > 1) {
                 const int32_t value = b.sum / b.count;
                 auto &average = storage_.averages[c][x];
                 if (!storage_.averageValid[c][x])
@@ -277,6 +302,53 @@ bool Model::projectTime(const scope::FrameView &frame, bool fresh, uint32_t now,
     // Frame averaging draws each column's mean, averaged over frames, whatever Samples says.
     for (unsigned c = 0; c < 3; ++c)
         storage_.traces[c].mean = options_.averaging > 1 || options_.reduction == Reduction::Mean;
+    // Per-channel DSP zero-phase Butterworth low-pass filter over the Boxcar/Hi-Res column means.
+    for (unsigned c = 0; c < 2; ++c) {
+        const auto filter = options_.channels[c].filter;
+        if (filter == scope::LowPassFilter::Off || !source.enabled(c)) continue;
+        unsigned start = 0;
+        while (start < viewport_.width && means[c][start] == Missing) ++start;
+        unsigned end = viewport_.width;
+        while (end > start && means[c][end - 1] == Missing) --end;
+        if (end <= start) continue;
+        const double windowSec = 10.0 * DisplayScale::secondsPerDivision(viewport_, metadata);
+        const double colRateHz = windowSec > 0 ? double(viewport_.width) / windowSec : 0;
+        filterChannelColumns(means[c], viewport_.width, start, end,
+                             double(scope::CurrentProbe::cutoffHz(filter)), colRateHz);
+        auto &trace = storage_.traces[c];
+        const auto &axis = axes_[c];
+        trace.mean = true;
+        trace.clippedTop = trace.clippedBottom = false;
+        if (sharedColumns && screen.count[c] == end - start) {
+            screen.minimum[c] = 127;
+            screen.maximum[c] = -128;
+            bands[c] = {};
+        }
+        for (unsigned x = start; x < end; ++x) {
+            if (means[c][x] == Missing) continue;
+            int32_t valueQ8 = means[c][x];
+            if (options_.averaging > 1) {
+                auto &average = storage_.averages[c][x];
+                if (!storage_.averageValid[c][x]) average = valueQ8;
+                else if (fresh) average += (valueQ8 - average) / options_.averaging;
+                storage_.averageValid[c][x] = true;
+                valueQ8 = average;
+            }
+            const int16_t y = axis.pixel(valueQ8, DcLimit);
+            trace.columns[x] = {y, y, y, y};
+            trace.clippedTop = trace.clippedTop || y < 0;
+            trace.clippedBottom = trace.clippedBottom || y >= viewport_.height;
+            if (sharedColumns && screen.count[c] == end - start) {
+                const int16_t code = int16_t(std::clamp<int32_t>(valueQ8 / 256, -128, 127));
+                const unsigned idx = x - start;
+                screen.codes[c][idx] = int8_t(code);
+                screen.spans[c][idx] = 0;
+                screen.minimum[c] = std::min(screen.minimum[c], code);
+                screen.maximum[c] = std::max(screen.maximum[c], code);
+                bands[c].add(code, code);
+            }
+        }
+    }
     if (adaptive) adapt(excursion, fresh, now);
     else for (auto &choice : adaptive_) choice.reset(); // Decided afresh when Adaptive applies again.
     if (mathPoints) {

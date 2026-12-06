@@ -431,7 +431,8 @@ void ApplicationController::scaleKeys(uint32_t keys, uint32_t now, uint32_t repe
     if (activeRange != previousRange) {
         const double scale = scope::VoltageRanges::millivolts(activeRange) / 1000.0 *
                              active.probeNumerator[selectedChannel_] / active.probeDenominator[selectedChannel_];
-        scopeAdjustment(tr(TextId::ScalePerDivision), scale, "V", now, "/div", selectedChannel_);
+        const char *unit = active.probeUnit[selectedChannel_] == scope::ProbeUnit::Amps ? "A" : "V";
+        scopeAdjustment(tr(TextId::ScalePerDivision), scale, unit, now, "/div", selectedChannel_);
     } else if (active.timebaseNs != previousTimebase) {
         scopeAdjustment(tr(TextId::TimePerDivision), active.timebaseNs / 1e9, "s", now, "/div");
     }

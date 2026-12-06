@@ -17,7 +17,7 @@ public:
     static ChannelScale channel(const scope::ChannelMetadata &metadata, const ChannelOptions &options) {
         if (!metadata.calibrated) return {3200.0 / options.gainPercent, "cnt"};
         const double millivolts = Axis::held(metadata, options) ? options.heldMillivoltsAtTip : nominalMillivolts(metadata);
-        return {millivolts / (10.0 * options.gainPercent), "V"};
+        return {millivolts / (10.0 * options.gainPercent), metadata.unit()};
     }
     static double secondsPerDivision(const Viewport &view, const scope::FrameMetadata &metadata) {
         return view.spanQ16 / 65536.0 / metadata.samplesPerSecond.value() / 10;
@@ -26,6 +26,10 @@ public:
         return metadata.coupling == scope::Coupling::Ac ? "AC" : "DC";
     }
     static void probe(const scope::ChannelMetadata &metadata, char *output, size_t capacity) {
+        if (metadata.amps()) {
+            scope::CurrentProbe::formatSensitivity(metadata.probeNumerator, metadata.probeDenominator, output, capacity, false);
+            return;
+        }
         char number[16] = "?"; // The firmware's printf has no floating point.
         Decimal::fraction(uint64_t(metadata.probeNumerator) * 1000 / metadata.probeDenominator, 1000, number, sizeof number, 3);
         std::snprintf(output, capacity, "x%s", number);

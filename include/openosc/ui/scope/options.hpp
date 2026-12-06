@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include "openosc/acquisition/current_probe.hpp"
 #include "openosc/acquisition/spectrum.hpp"
 
 namespace openosc::plot {
@@ -59,7 +60,9 @@ struct ChannelOptions {
     // Its trace's shade (Brightness, GitHub #86): trace, Peak Hold, Persistence, Glow, X-Y and
     // density alike; opacity stays the older see-through alpha of the settings file.
     uint8_t brightness = Brightness::Full;
-    uint8_t densityDuration = 0; // DensityDuration choice for Colors. Zero follows Persistence.
+    uint8_t densityDuration : 4; // DensityDuration choice for Colors. Zero follows Persistence.
+    scope::LowPassFilter filter : 4; // Per-channel zero-phase Butterworth LPF.
+    constexpr ChannelOptions() : densityDuration(0), filter(scope::LowPassFilter::Off) {}
     bool graded() const { return grade != Grade::Off; }
     bool hasDensityDuration() const { return grade == Grade::Colors && densityDuration != 0; }
     uint16_t densityDurationMs() const { return DensityDuration::Tenths[densityDuration] * 100U; }

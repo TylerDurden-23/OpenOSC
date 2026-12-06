@@ -17,7 +17,7 @@ bool ApplicationController::applyScopeEditor(const ui::ScopeEditor &editor, uint
     for (unsigned c = 0; c < 2; ++c) {
         const auto &a = before.channels[c], &b = editor.plot().channels[c];
         changedPlot |= a.invert != b.invert || a.brightness != b.brightness || a.grade != b.grade ||
-                       a.gradeColor != b.gradeColor || a.densityDuration != b.densityDuration;
+                       a.gradeColor != b.gradeColor || a.densityDuration != b.densityDuration || a.filter != b.filter;
     }
     const bool changedRequest = !editor.request().same(data_.scopeRequest());
     if (remote && changedRequest && (!data_.scopeHeld() || data_.scopeSingleDone())) remote->releaseCapture();

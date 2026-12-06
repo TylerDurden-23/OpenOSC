@@ -1,5 +1,6 @@
 #pragma once
 #include "openosc/acquisition/analysis.hpp"
+#include "openosc/acquisition/current_probe.hpp"
 #include "openosc/acquisition/frontend.hpp"
 #include "openosc/acquisition/record_depths.hpp"
 
@@ -11,6 +12,8 @@ struct ScopeRequest {
     // Record memory: total 8-bit points of the enabled channels (RecordBudget), not per channel.
     uint32_t recordPoints = scope::RecordBudget::Default;
     uint32_t probeNumerator[2] = {1, 1}, probeDenominator[2] = {1, 1};
+    scope::ProbeUnit probeUnit[2] = {scope::ProbeUnit::Volts, scope::ProbeUnit::Volts};
+    int16_t probeZeroDeciCodes[2] = {0, 0};
     bool rollAuto=true;
     bool longerRecord = true;
     // A qualified trigger needs a bounded record with the history around its candidate.
@@ -40,7 +43,8 @@ struct ScopeRequest {
         for (unsigned c = 0; c < 2; ++c)
             if (frontend.range[c] != other.frontend.range[c] || frontend.position[c] != other.frontend.position[c] ||
                 frontend.coupling[c] != other.frontend.coupling[c] || frontend.enabled[c] != other.frontend.enabled[c] ||
-                probeNumerator[c] != other.probeNumerator[c] || probeDenominator[c] != other.probeDenominator[c]) return false;
+                probeNumerator[c] != other.probeNumerator[c] || probeDenominator[c] != other.probeDenominator[c] ||
+                probeUnit[c] != other.probeUnit[c] || probeZeroDeciCodes[c] != other.probeZeroDeciCodes[c]) return false;
         return true;
     }
 };

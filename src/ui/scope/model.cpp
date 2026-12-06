@@ -98,7 +98,7 @@ bool Model::project(const scope::FrameView &frame, unsigned width, unsigned heig
         const auto &b = metadata_.channels[c];
         context = context || a.enabled != b.enabled || a.calibrated != b.calibrated ||
                 a.millivoltsPerDivision != b.millivoltsPerDivision || a.probeNumerator != b.probeNumerator ||
-                a.probeDenominator != b.probeDenominator || a.voltsPerCode != b.voltsPerCode ||
+                a.probeDenominator != b.probeDenominator || a.probeUnit != b.probeUnit || a.voltsPerCode != b.voltsPerCode ||
                 a.zeroCode != b.zeroCode || a.analogPosition != b.analogPosition || a.coupling != b.coupling;
     }
     bool reset = context || width != viewport_.width || height != viewport_.height;
