@@ -22,6 +22,7 @@ struct Result {
     // dmm_update_display (706S 0803CDB0) and its F1 card (0803C31C) draw as "VFC". Set only on a
     // board that has the position (Functions::VfcModel); the function stays V AC (Functions::vfc).
     bool vfc = false;
+    bool clamp = false, clampMillivolts = false; // Current clamp scaling on V or mV ranges.
     uint8_t decimals = 255; // 255: no known decimal-point layout.
     char mainText[16]{}, rawUnit[12]{}, unit[12]{}, secondaryText[20]{};
 };

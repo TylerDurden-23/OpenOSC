@@ -169,7 +169,7 @@ ui::MeterProperties ApplicationController::meterProperties() const {
         data_.meterLogger().active(),data_.meterSerial().enabled(),data_.generator().enabled(),
         prefs_.meter.readingFace(), prefs_.meter.shownPalette(), &activeTheme(), prefs_.meter.hold.mode)
         .barGraph(prefs_.meter.bar).barUnit(prefs_.meter.barUnit).temperature(prefs_.meter.temperature).mcuJunction(meter.mcuJunction())
-        .session(data_.meterSession().recording()).voltageWarning(prefs_.meter.voltageWarning.enabled);
+        .session(data_.meterSession().recording()).voltageWarning(prefs_.meter.voltageWarning.enabled).clamp(prefs_.meter.clamp);
 }
 // The open DMM panel after the instrument changed on its own (output stopped, logging ended, new function).
 void ApplicationController::refreshMeterPanel() {
@@ -199,6 +199,11 @@ void ApplicationController::meterPanelKeys(uint32_t keys, uint32_t now) {
     if (outcome == Outcome::Open && navigator_.row() == ui::MeterProperties::VoltageWarning) {
         warningEditor_ = meterVoltageWarning();
         openPanel(Panel::MeterVoltageWarning, warningEditor_);
+        return;
+    }
+    if (outcome == Outcome::Open && navigator_.row() == ui::MeterProperties::CurrentClamp) {
+        clampEditor_ = meterClamp();
+        openPanel(Panel::MeterClamp, clampEditor_);
         return;
     }
     if (outcome == Outcome::Open) { // Appearance: its own list, over the base the panel shows.

@@ -1711,6 +1711,12 @@
         "msg_language_fonts_missing": {
             "full": "Polices de langue absentes ; installer le micrologiciel .OSC via Recovery",
             "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
-        }
+        },
+        "current_clamp_row": "Pince de courant",
+        "current_clamp_title": "PINCE DE COURANT",
+        "current_clamp_sensitivity": "Sensibilite",
+        "current_clamp_max_current": "Courant max",
+        "current_clamp_zero_offset": "Decalage zero",
+        "current_clamp_notice": "Convertit V et mV en A (COM+V)"
     }
 }

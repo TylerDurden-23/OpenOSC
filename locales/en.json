@@ -153,7 +153,10 @@
         "settings_pan_direction": "Pan direction",
         "settings_left_key_in_menus": "Left key in menus",
         "settings_swap_ch1_ch2": "Swap CH1/CH2",
-        "settings_adjustment_popups": {"full": "Adjustment pop-ups", "note": "Settings > Display choice (Off, DMM, Scope, Both: the wake_* texts): a short pop-up with the new scope value, scope mode, or multimeter function"},
+        "settings_adjustment_popups": {
+            "full": "Adjustment pop-ups",
+            "note": "Settings > Display choice (Off, DMM, Scope, Both: the wake_* texts): a short pop-up with the new scope value, scope mode, or multimeter function"
+        },
         "settings_scope_shortcuts": "Scope shortcuts",
         "settings_generator_layout": "Generator layout",
         "settings_tooltips": "Tooltips",
@@ -1099,7 +1102,10 @@
         "voltage_warning_dc": "DC threshold",
         "voltage_warning_ac": "AC threshold",
         "voltage_warning_color": "Reading color",
-        "voltage_warning_notice": {"full": "Danger sign at or above a threshold", "note": "The DMM draws a high-voltage sign by the function sign at V DC/V AC readings at or above these thresholds"},
+        "voltage_warning_notice": {
+            "full": "Danger sign at or above a threshold",
+            "note": "The DMM draws a high-voltage sign by the function sign at V DC/V AC readings at or above these thresholds"
+        },
         "dmm_command_function": "function",
         "dmm_command_key": "key",
         "dmm_command_range": "range",
@@ -1304,7 +1310,10 @@
         "companion_signal_weak": "Weak",
         "companion_signal_value": {
             "full": "{signal} dBm ({quality})",
-            "args": ["signal", "quality"]
+            "args": [
+                "signal",
+                "quality"
+            ]
         },
         "companion_network_signal": {
             "full": "{security} {signal} dBm",
@@ -1433,7 +1442,13 @@
         "boot_guard_not_confirmed_saved": "360 MHz start not confirmed; run mode set to 200 MHz",
         "pretrigger_value": "Pretrigger {value}",
         "pretrigger_for_run": "Pretrigger {value} for RUN",
-        "adjustment_for_run": {"full": "{parameter} for RUN", "args": ["parameter"], "note": "Title of a Scope pop-up for a change staged while the capture is held"},
+        "adjustment_for_run": {
+            "full": "{parameter} for RUN",
+            "args": [
+                "parameter"
+            ],
+            "note": "Title of a Scope pop-up for a change staged while the capture is held"
+        },
         "pretrigger_at_maximum": "Pretrigger at 100%",
         "pretrigger_at_minimum": "Pretrigger at 0%",
         "midpoint_needs_capture": "50% needs a completed channel capture",
@@ -1987,6 +2002,15 @@
         "msg_language_fonts_missing": {
             "full": "Language fonts not found; install the firmware .OSC in Recovery",
             "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
+        },
+        "current_clamp_row": "Current clamp",
+        "current_clamp_title": "CURRENT CLAMP",
+        "current_clamp_sensitivity": "Sensitivity",
+        "current_clamp_max_current": "Max current",
+        "current_clamp_zero_offset": "Zero offset",
+        "current_clamp_notice": {
+            "full": "Scales V and mV readings (COM+V)",
+            "note": "The DMM converts V and mV readings into current using the clamp sensitivity"
         }
     }
 }

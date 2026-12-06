@@ -27,6 +27,7 @@
 #include "openosc/ui/editors/meter_appearance_properties.hpp"
 #include "openosc/ui/editors/meter_hold_properties.hpp"
 #include "openosc/ui/editors/meter_log_properties.hpp"
+#include "openosc/ui/editors/meter_clamp_properties.hpp"
 #include "openosc/ui/editors/meter_voltage_warning_properties.hpp"
 #include "openosc/application/session_browser.hpp"
 #include "openosc/ui/editors/arrangement_properties.hpp"
@@ -385,6 +386,9 @@ private:
     ui::MeterVoltageWarningProperties meterVoltageWarning() const;
     void meterVoltageWarningKeys(uint32_t keys, uint32_t now);
     void applyMeterVoltageWarning(const ui::MeterVoltageWarningProperties &editor, uint32_t now);
+    ui::MeterClampProperties meterClamp() const;
+    void meterClampKeys(uint32_t keys, uint32_t now);
+    void applyMeterClamp(const ui::MeterClampProperties &editor, uint32_t now);
     bool meterTemperatureSettings(dmm::TemperatureSettings settings, uint32_t now);
     // Measurement > Session log (GitHub #144, meter_log.cpp): its panel, the start/stop action, the saved
     // sessions' list and trend. The browser (SessionBrowser) exists only while the list is open: it is
@@ -500,7 +504,7 @@ private:
     bool restoreAuto();
     void serviceInstruments(uint32_t now);
     void queuePlotSave(uint32_t now);
-    enum class Panel { None, Display, Trigger, Frequency, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, Bode, Companion };
+    enum class Panel { None, Display, Trigger, Frequency, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterClamp, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, Bode, Companion };
     Panel panel_ = Panel::None;
     // Menus over SCPI (GitHub #333, remote/menus.cpp): a host reads a menu's row by its token and sets it
     // through the panel's own list and apply path (MenuRows), and runs Analyze's and the Bode panel's
@@ -596,6 +600,7 @@ private:
     ui::MeterAppearanceProperties appearanceEditor_;
     ui::MeterHoldProperties holdEditor_;
     ui::MeterVoltageWarningProperties warningEditor_;
+    ui::MeterClampProperties clampEditor_;
     ui::MeterLogProperties logEditor_;
     ui::ArrangementProperties<ScopeBlock> scopeLayout_;
     ui::ArrangementProperties<GeneratorBlock> generatorLayout_;

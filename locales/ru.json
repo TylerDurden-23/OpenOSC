@@ -133,7 +133,10 @@
             "short": "Влево в меню"
         },
         "settings_swap_ch1_ch2": "Поменять CH1/CH2",
-        "settings_adjustment_popups": {"full": "Всплывающие значения настройки", "short": "Всплывающие значения"},
+        "settings_adjustment_popups": {
+            "full": "Всплывающие значения настройки",
+            "short": "Всплывающие значения"
+        },
         "settings_scope_shortcuts": {
             "full": "Быстрые клавиши осциллографа",
             "short": "Клавиши осциллографа"
@@ -1751,6 +1754,12 @@
         "generator_fault_underrun": "Генератор остановлен: опустошение ЦАП",
         "generator_fault_transfer": "Генератор остановлен: ошибка передачи DMA",
         "generator_fault_limit": "Генератор выключен: частота выше предела ЦАП для этого такта",
-        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery"
+        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery",
+        "current_clamp_row": "Токовые клещи",
+        "current_clamp_title": "ТОКОВЫЕ КЛЕЩИ",
+        "current_clamp_sensitivity": "Коэффициент",
+        "current_clamp_max_current": "Макс. ток",
+        "current_clamp_zero_offset": "Смещение нуля",
+        "current_clamp_notice": "Масштаб V и mV в ток (COM+V)"
     }
 }

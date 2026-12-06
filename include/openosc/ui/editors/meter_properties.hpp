@@ -1,6 +1,7 @@
 #pragma once
 #include "openosc/board/current.hpp"
 #include "openosc/ui/editors/property_list.hpp"
+#include "openosc/measurement/dmm/clamp.hpp"
 #include "openosc/measurement/dmm/hold.hpp"
 #include "openosc/measurement/dmm/result.hpp"
 #include "openosc/measurement/dmm/temperature.hpp"
@@ -14,7 +15,7 @@ public:
     // Hold: its own list (MeterHoldProperties), the mode as its value. VoltageWarning: its own list
     // (MeterVoltageWarningProperties), On/Off as its value.
     enum Row { Range, Display, Colors, Digits, Appearance, Layout, Statistics, BarGraph, BarUnit, Relative, Hold, VoltageWarning,
-               ResetStatistics, Logging, SessionLog, ThermocoupleType, JunctionSource, ColdJunction, TemperatureUnit, SerialOutput, Count };
+               CurrentClamp, ResetStatistics, Logging, SessionLog, ThermocoupleType, JunctionSource, ColdJunction, TemperatureUnit, SerialOutput, Count };
     static constexpr unsigned VisibleRows = board::Current::Features.dmmSerialOutput ? Count : SerialOutput;
     explicit MeterProperties(const dmm::Result &result, unsigned display = 0, bool statistics = true,
                              bool relative = false, bool logging = false, bool serial=false, bool jackBusy=false,
@@ -35,6 +36,7 @@ public:
     bool logging() const { return logging_; }
     MeterProperties &session(bool recording) { session_ = recording; return *this; } // Session log's value: REC.
     MeterProperties &voltageWarning(bool enabled) { warning_ = enabled; return *this; } // Voltage warning's value.
+    MeterProperties &clamp(const dmm::ClampSettings &settings) { clamp_ = settings; return *this; } // Current clamp's value.
     bool serial() const { return serial_; }
     dmm::TemperatureSettings temperature() const { return temperature_; }
     MeterProperties &temperature(dmm::TemperatureSettings settings) { temperature_ = settings; return *this; }
@@ -67,6 +69,7 @@ private:
     const Theme *theme_;
     dmm::HoldMode hold_;
     dmm::TemperatureSettings temperature_;
+    dmm::ClampSettings clamp_;
     std::optional<int16_t> mcuJunction_;
 };
 } // namespace openosc::ui

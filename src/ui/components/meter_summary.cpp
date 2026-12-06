@@ -1,6 +1,7 @@
 #include "openosc/ui/components/meter_summary.hpp"
 #include "openosc/data/decimal.hpp"
 #include "openosc/i18n/text.hpp"
+#include "openosc/measurement/dmm/clamp.hpp"
 #include "openosc/measurement/dmm/function.hpp"
 #include "openosc/ui/components/meter_reading.hpp"
 #include "openosc/ui/scope/format.hpp"
@@ -232,7 +233,7 @@ void MeterSummary::visible(bool value) {
 }
 void MeterSummary::update(const dmm::Result &result, const dmm::Statistics *statistics, uint32_t accent,
                           double reference, bool relative, bool peerRelative, const char *charge, const char *primaryUnit,
-                          const dmm::Result *gauge, bool showDbm) {
+                          const dmm::Result *gauge, bool showDbm, uint16_t clampSensitivity) {
     const double offset = relative ? reference : 0;
     if (const auto resolution = dmm::Resolution::of(result); resolution.valid()) {
         resolution_ = resolution;
@@ -261,7 +262,11 @@ void MeterSummary::update(const dmm::Result &result, const dmm::Statistics *stat
     const auto &rangeReading = gauge ? *gauge : result;
     const bool temperature = rangeReading.primary.quantity == Quantity::Temperature;
     if (temperature) changed |= Elements::setText(reference_, tr(TextId::Temperature));
-    else if (const auto *range = dmm::Ranges::current(rangeReading)) {
+    else if (rangeReading.clamp && clampSensitivity) {
+        char value[24];
+        dmm::ClampSettings::formatSensitivity(clampSensitivity, value, sizeof value);
+        changed |= Elements::setText(reference_, value);
+    } else if (const auto *range = dmm::Ranges::current(rangeReading)) {
         char value[32];
         spaced(range->maximumSi, rangeReading.primary.quantity, value, sizeof value);
         changed |= Elements::setText(reference_, value); // "6.6 V" after AUTO / MANUAL.

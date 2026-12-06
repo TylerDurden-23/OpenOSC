@@ -1,5 +1,6 @@
 #pragma once
 #include "openosc/measurement/dmm/charge.hpp"
+#include "openosc/measurement/dmm/clamp.hpp"
 #include "openosc/measurement/dmm/display_prefix.hpp"
 #include "openosc/measurement/dmm/hold.hpp"
 #include "openosc/measurement/dmm/result.hpp"
@@ -165,6 +166,8 @@ public:
     }
     void configureTemperature(TemperatureSettings settings, uint64_t nowUs);
     void thermocouple(bool enabled, uint64_t nowUs);
+    const ClampSettings &clampSettings() const { return clampSettings_; }
+    void configureClamp(ClampSettings settings, uint64_t nowUs);
     // The newest packet that decoded, as received (SYST:DMM:PACK?); 0 bytes before the first.
     size_t packet(const uint8_t *&data) const { data = raw_; return rawBytes_; }
     // Main digits and SCPI: the manual HOLD's reading, else the Delayed/Stable/
@@ -269,6 +272,7 @@ private:
     ChargeCounter charge_;
     RelativeReading relative_;
     TemperatureSettings temperatureSettings_;
+    ClampSettings clampSettings_;
     std::optional<int16_t> startupJunction_, liveJunction_;
     // The context of the accumulated period: the last reading taken outside HOLD.
     unsigned function_ = ~0U;        // Its decoded Function (~0: none yet).

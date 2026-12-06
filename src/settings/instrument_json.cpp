@@ -183,6 +183,38 @@ void voltageWarning(JsonObject meter, const MeterPreferences &values) {
     array.add(values.voltageWarning.enabled); array.add(values.voltageWarning.dcVolts); array.add(values.voltageWarning.acVolts);
     array.add(values.voltageWarningColor < ColorCatalog::Swatches ? ColorCatalog::swatch(values.voltageWarningColor).key : ownColor);
 }
+// meter.clamp as [enabled, sensitivity_tenth_mv_per_a, max_amps, zero_offset_tenth_mv, invert],
+// omitted at defaults (BT-605A disabled). Each field is validated independently.
+void clampSettings(JsonArrayConst array, MeterPreferences &output) {
+    dmm::ClampSettings value;
+    if (array[0].is<bool>()) value.enabled = array[0].as<bool>();
+    if (array[1].is<uint16_t>()) {
+        auto next = value;
+        next.sensitivityTenthMvPerA = array[1].as<uint16_t>();
+        if (next.valid()) value = next;
+    }
+    if (array[2].is<uint16_t>()) {
+        auto next = value;
+        next.maxAmps = array[2].as<uint16_t>();
+        if (next.valid()) value = next;
+    }
+    if (array[3].is<int16_t>()) {
+        auto next = value;
+        next.zeroOffsetTenthMv = array[3].as<int16_t>();
+        if (next.valid()) value = next;
+    }
+    if (array[4].is<bool>()) value.invert = array[4].as<bool>();
+    output.clamp = value;
+}
+void clampSettings(JsonObject meter, const MeterPreferences &values) {
+    if (values.clamp == dmm::ClampSettings{}) return;
+    auto array = meter.createNestedArray("clamp");
+    array.add(values.clamp.enabled);
+    array.add(values.clamp.sensitivityTenthMvPerA);
+    array.add(values.clamp.maxAmps);
+    array.add(values.clamp.zeroOffsetTenthMv);
+    array.add(values.clamp.invert);
+}
 // scope.decoder: every field optional; an invalid one (type, name, range) keeps the decoder's
 // defaults whole, never rejects the file (the decoder is not worth losing the Scope's settings).
 // The protocols' own parameters in an object each; LIN's lengths as 64 hex digits (one an ID).
@@ -384,7 +416,7 @@ bool InstrumentJson::parse(JsonObjectConst scope, JsonObjectConst meter, Prefere
         !boolean(meter, "remember_function", output.meterRememberFunction) ||
         !boolean(meter, "statistics", output.meter.statistics) || !boolean(meter, "bar_graph", output.meter.bar) ||
         !boolean(meter, "bar_scale_unit", output.meter.barUnit) || !boolean(meter,"auto",output.meter.automatic) ||
-        !number(meter,"range_index",output.meter.range) || !choice(meter, "face", output.meter.face, faces) ||
+        !small(meter,"range_index",output.meter.range) || !choice(meter, "face", output.meter.face, faces) ||
         !choice(meter, "palette", output.meter.palette, palettes) || !choice(meter, "appearance_preset", output.meter.preset, presets)) return false;
     // A Statistics display saved with the statistics on (no longer offered) opens as Primary.
     if (!MeterPreferences::displayOffered(output.meter.display, output.meter.statistics)) output.meter.display = 0;
@@ -410,6 +442,7 @@ bool InstrumentJson::parse(JsonObjectConst scope, JsonObjectConst meter, Prefere
     if (meter["hold"].is<JsonObjectConst>()) hold(meter["hold"].as<JsonObjectConst>(), output.meter.hold);
     if (meter["log"].is<JsonArrayConst>()) sessionLog(meter["log"].as<JsonArrayConst>(), output.meter.log);
     if (meter["voltage_warning"].is<JsonArrayConst>()) voltageWarning(meter["voltage_warning"].as<JsonArrayConst>(), output.meter);
+    if (meter["clamp"].is<JsonArrayConst>()) clampSettings(meter["clamp"].as<JsonArrayConst>(), output.meter);
     if (const auto temperature = meter["temperature"].as<JsonObjectConst>(); !temperature.isNull()) {
         dmm::TemperatureSettings settings;
         uint32_t fahrenheit = 0, mcuSensor = 0;
@@ -570,6 +603,7 @@ void InstrumentJson::encode(JsonObject scope, JsonObject meter, const Preference
     hold(meter, values.meter.hold);
     sessionLog(meter, values.meter.log);
     voltageWarning(meter, values.meter);
+    clampSettings(meter, values.meter);
     const auto &temperature = values.meter.temperature;
     if (!(temperature == dmm::TemperatureSettings{})) {
         auto object = meter.createNestedObject("temperature");

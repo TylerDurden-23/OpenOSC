@@ -178,7 +178,10 @@
             "short": "Izquierda en menús"
         },
         "settings_swap_ch1_ch2": "Intercambiar CH1/CH2",
-        "settings_adjustment_popups": {"full": "Ventanas emergentes de ajuste", "short": "Emergentes de ajuste"},
+        "settings_adjustment_popups": {
+            "full": "Ventanas emergentes de ajuste",
+            "short": "Emergentes de ajuste"
+        },
         "settings_scope_shortcuts": {
             "full": "Atajos del osciloscopio",
             "short": "Atajos osciloscopio"
@@ -2608,6 +2611,12 @@
             "full": "Generador inactivo: frecuencia sobre el límite del DAC con este reloj",
             "short": "Generador inactivo: frec. > límite DAC"
         },
-        "msg_language_fonts_missing": "No se encontraron las fuentes del idioma; instale el firmware .OSC en Recovery"
+        "msg_language_fonts_missing": "No se encontraron las fuentes del idioma; instale el firmware .OSC en Recovery",
+        "current_clamp_row": "Pinza de corriente",
+        "current_clamp_title": "PINZA DE CORRIENTE",
+        "current_clamp_sensitivity": "Sensibilidad",
+        "current_clamp_max_current": "Corriente max",
+        "current_clamp_zero_offset": "Cero",
+        "current_clamp_notice": "Escala lecturas V y mV (COM+V)"
     }
 }

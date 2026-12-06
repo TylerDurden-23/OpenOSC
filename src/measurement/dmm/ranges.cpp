@@ -67,6 +67,7 @@ const RangeInfo *Ranges::list(Function f, board::DmmCounts counts, unsigned &cou
 }
 const RangeInfo *Ranges::list(Function f, unsigned &count) { return list(f, board::Current::Features.dmmCounts, count); }
 const RangeInfo *Ranges::current(const Result &result, unsigned *index) {
+    if (result.clamp) return nullptr;
     unsigned count; const auto *ranges = list(Functions::identify(result), count);
     unsigned decimals = result.decimals;
     if (decimals == 255 && result.primary.valid()) {

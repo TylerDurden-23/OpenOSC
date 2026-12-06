@@ -405,8 +405,8 @@ void MeterScreen::update(const dmm::Result &result, bool held, DataStatus status
     Elements::textColor(elements.get(ElementId::Reading), warning ? warningColor.resolve(digits) : digits);
     Elements::textColor(elements.get(ElementId::Unit), warning ? warningColor.resolve(unitColor) : unitColor);
     host_.functionIcon().warning(warning);
-    const char *terminals = dmm::Terminals::forFunction(function);
-    // The function as its sign; the row says only what the sign cannot: RMS, the jacks.
+    const char *terminals = result.clamp ? "COM+V" : dmm::Terminals::forFunction(function);
+    // The function as its sign; the row says only what the sign cannot: CLAMP, RMS, the jacks.
     host_.functionIcon().show(function, result.kind == dmm::Kind::DiodeWithBeeper, look_.color(MeterRole::Function));
     reading(text, state);
     // AC V.F.C. (the ZT706S's third F1 position) is V AC with its mark, as on the factory screen:
@@ -414,20 +414,25 @@ void MeterScreen::update(const dmm::Result &result, bool held, DataStatus status
     // F1 card's value line.
     const bool vfc = dmm::Functions::vfc(result);
     char details[64];
-    if (!analog_) std::snprintf(details, sizeof details, "%s%s%s", vfc ? "VFC  " : "", result.trueRms ? "RMS  " : "", terminals);
-    else { // Analog: VFC, RMS and the jacks at the top right; the dial draws the AC frequency under them.
-        std::snprintf(details, sizeof details, "%s%s%s", vfc ? "VFC " : "", result.trueRms ? "RMS " : "", terminals);
+    if (!analog_) std::snprintf(details, sizeof details, "%s%s%s%s", result.clamp ? "CLAMP  " : "", vfc ? "VFC  " : "", result.trueRms ? "RMS  " : "", terminals);
+    else { // Analog: CLAMP, VFC, RMS and the jacks at the top right; the dial draws the AC frequency under them.
+        std::snprintf(details, sizeof details, "%s%s%s%s", result.clamp ? "CLAMP " : "", vfc ? "VFC " : "", result.trueRms ? "RMS " : "", terminals);
     }
     elements.text(ElementId::Details, details);
     // The card of the recognised function's key group (the diode is F2 Ohm / C although it reads
-    // volts); an unrecognised function selects none.
+    // volts); an unrecognised function selects none. For a current clamp reading, keep the card
+    // on the underlying V (F1) or mV (F4) key group.
     static constexpr unsigned groups[] = {0, 1, 2, 3, 3}; // Voltage, ResistanceGroup, Current, Millivolts, Milliamps.
-    const auto group = dmm::Functions::group(function);
-    const unsigned focus = function == dmm::Function::Unknown || unsigned(group) >= sizeof groups / sizeof *groups
+    const auto cardFunction = result.clamp
+        ? (result.clampMillivolts ? (result.kind == dmm::Kind::Ac ? dmm::Function::MillivoltsAc : dmm::Function::MillivoltsDc)
+                                  : (result.kind == dmm::Kind::Ac ? dmm::Function::VoltageAc : dmm::Function::VoltageDc))
+        : function;
+    const auto group = dmm::Functions::group(cardFunction);
+    const unsigned focus = cardFunction == dmm::Function::Unknown || unsigned(group) >= sizeof groups / sizeof *groups
                                ? ParameterBar::Count : groups[unsigned(group)];
     char value[24];
     std::snprintf(value, sizeof value, "%s%s", shownUnit, vfc ? " VFC" : "");
-    cards(function, result.kind == dmm::Kind::DiodeWithBeeper, result.currentInput, focus, value);
+    cards(cardFunction, result.kind == dmm::Kind::DiodeWithBeeper, result.currentInput, focus, value);
     elements.text(ElementId::Measurements, "");
     host_.meterSummary().visible(true);
     host_.meterTrend().visible(context.display == 2);
@@ -441,7 +446,8 @@ void MeterScreen::update(const dmm::Result &result, bool held, DataStatus status
                                  ? shownUnit : nullptr;
     const bool showDbm = context.selecting == dmm::Function::Unknown && (held || status == DataStatus::Ok);
     host_.meterSummary().update(result, context.display != 2 && (context.showStatistics || context.display == 1) ? statistics : nullptr,
-                                look_.color(MeterRole::Mode), reference, relative, result.peerRelative, charge, sharedUnit, context.gauge, showDbm);
+                                look_.color(MeterRole::Mode), reference, relative, result.peerRelative, charge, sharedUnit, context.gauge, showDbm,
+                                context.clampSensitivity);
     centre(); // With the secondary readings now known.
     meta(); // Its texts may have changed width.
     if (analog_) { // The range mode and the range under the dial's unit.

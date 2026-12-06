@@ -28,5 +28,6 @@ struct MeterContext {
     bool voltageWarning = false;
     uint8_t warningColor = ColorValue::Inherit;
     const dmm::Result *gauge = nullptr; // Bar, dial and range when Auto-Hold keeps older digits.
+    uint16_t clampSensitivity = 0; // Non-zero when current clamp is enabled (tenths of mV/A).
 };
 } // namespace openosc::ui

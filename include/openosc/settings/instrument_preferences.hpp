@@ -1,5 +1,6 @@
 #pragma once
 #include "openosc/measurement/meter_function.hpp"
+#include "openosc/measurement/dmm/clamp.hpp"
 #include "openosc/measurement/dmm/hold.hpp"
 #include "openosc/measurement/dmm/log_settings.hpp"
 #include "openosc/measurement/dmm/temperature.hpp"
@@ -58,17 +59,19 @@ struct ScopePreferences {
 struct MeterPreferences {
     // display: 0 primary, 1 statistics (MIN/MAX/AVG always shown), 2 trend, 3 analog dial (appended: 0..2 keep their meaning).
     static constexpr uint32_t Displays = 4, Faces = 3, Palettes = 3, AnalogDisplay = 3;
-    uint32_t display = 0, statistics = 1, automatic = 1, range = 0, bar = 1; // bar: the 0-25 bar graph.
+    uint32_t display = 0;
+    uint32_t face = 0, palette = 0; // ui::MeterStyles: IBM/Mono/Segment, Dark/Amber/Paper.
+    // The function (MeterFunctions index) the manual `range` was confirmed in; MeterFunctionCount:
+    // unknown (files before it) - such a manual range is not restored, Auto still is.
+    uint32_t rangeFunction = MeterFunctionCount;
+    bool statistics = true, automatic = true, bar = true; // bar: the 0-25 bar graph.
+    uint8_t range = 0;
     // The Statistics display is offered only with the `statistics` setting off: with it on, Primary
     // already shows MIN/MAX/AVG.
     static constexpr uint32_t StatisticsDisplay = 1;
     static constexpr bool displayOffered(uint32_t display, bool statistics) {
         return display < Displays && !(statistics && display == StatisticsDisplay);
     }
-    uint32_t face = 0, palette = 0; // ui::MeterStyles: IBM/Mono/Segment, Dark/Amber/Paper.
-    // The function (MeterFunctions index) the manual `range` was confirmed in; MeterFunctionCount:
-    // unknown (files before it) - such a manual range is not restored, Auto still is.
-    uint32_t rangeFunction = MeterFunctionCount;
     // Per-element overrides over palette and face (Measurement > Appearance); none: the base look.
     // The reading's font override, when set, is the reading's face; Default: `face`.
     MeterAppearance appearance;
@@ -101,6 +104,7 @@ struct MeterPreferences {
     static constexpr uint8_t DefaultWarningColor = ColorValue::Inherit;
     dmm::VoltageWarning voltageWarning;
     uint8_t voltageWarningColor = DefaultWarningColor;
+    dmm::ClampSettings clamp;
     static constexpr bool warningColorValid(uint8_t color) { return color < ColorCatalog::Swatches || color == ColorValue::Inherit; }
     bool analog() const { return display == AnalogDisplay; } // Which of the two orders shows.
     bool hybrid() const { return preset == HybridPreset; }
@@ -121,9 +125,9 @@ struct MeterPreferences {
         appearance = MeterAppearanceCatalog::hybrid(); preset = CustomPreset;
     }
     bool valid() const {
-        return display < Displays && statistics <= 1 && bar <= 1 && automatic <= 1 && range < 8 && face < Faces && palette < Palettes && preset < Presets &&
+        return display < Displays && range < 8 && face < Faces && palette < Palettes && preset < Presets &&
                rangeFunction <= MeterFunctionCount && trendSpan < TrendSpans && appearance.valid() && digitalArrangement.valid() && analogArrangement.valid() &&
-               hold.valid() && temperature.valid() && log.valid() && voltageWarning.valid() && warningColorValid(voltageWarningColor);
+               hold.valid() && temperature.valid() && log.valid() && voltageWarning.valid() && warningColorValid(voltageWarningColor) && clamp.valid();
     }
 };
 } // namespace openosc

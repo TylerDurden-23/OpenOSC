@@ -27,8 +27,8 @@ PropertyKind MeterProperties::kind(unsigned row) const {
     case Range: case Display: case Colors: case Digits: case ThermocoupleType: case JunctionSource: case TemperatureUnit: return PropertyKind::Choice;
     case ColdJunction: return PropertyKind::Number;
     case ResetStatistics: return PropertyKind::Action;
-    case Appearance: case Layout: case Hold: case VoltageWarning: case SessionLog:
-        return PropertyKind::Page; // Own lists (MeterAppearance/MeterHold/MeterVoltageWarning/MeterLog/ArrangementProperties).
+    case Appearance: case Layout: case Hold: case VoltageWarning: case CurrentClamp: case SessionLog:
+        return PropertyKind::Page; // Own lists (MeterAppearance/MeterHold/MeterVoltageWarning/MeterClamp/MeterLog/ArrangementProperties).
     default: return PropertyKind::Toggle;
     }
 }
@@ -36,7 +36,7 @@ TextId MeterProperties::nameId(unsigned row) const {
     using T = TextId;
     static constexpr T names[] = {T::MeterRangeRow, T::AnalyzeDisplay, T::MeterBaseColors, T::MeterBaseDigits, T::SettingsAppearance, T::AnalyzeLayout,
                                   T::MeterStatistics, T::MeterBarGraph, T::MeterBarUnit, T::MeterRelative, T::HoldRow, T::VoltageWarningRow,
-                                  T::MeterResetStatistics,
+                                  T::CurrentClampRow, T::MeterResetStatistics,
                                   T::MeterCsvLogging, T::MeterSessionLog, T::MeterThermocoupleType, T::MeterJunctionSource, T::MeterManualJunction,
                                   T::MeterTemperatureUnits, T::MeterSerial};
     return row < Count ? names[row] : T::Count;
@@ -102,6 +102,10 @@ void MeterProperties::value(unsigned row, char *output, size_t capacity) const {
     else if (row == SerialOutput && jackBusy_) i18n::copy(output, capacity, TextId::GeneratorOn);
     else if (row == Hold) utf8::copy(output, capacity, MeterHoldProperties::modeName(hold_));
     else if (row == VoltageWarning) i18n::copy(output, capacity, warning_ ? TextId::On : TextId::Off);
+    else if (row == CurrentClamp) {
+        if (clamp_.enabled) dmm::ClampSettings::formatSensitivity(clamp_.sensitivityTenthMvPerA, output, capacity);
+        else i18n::copy(output, capacity, TextId::Off);
+    }
     else if (row == SessionLog) utf8::copy(output, capacity, session_ ? "REC" : ""); // The recording mark, as on the status bar.
     else if (row == JunctionSource && temperature_.source != dmm::JunctionSource::Manual) {
         const char *source = tr(temperature_.source == dmm::JunctionSource::McuStartup ? TextId::JunctionStartup : TextId::JunctionLive);

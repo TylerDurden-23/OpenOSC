@@ -393,11 +393,13 @@ void DataAccess::beginShutdown() {
     session_.stop(timeUs_, dmm::LogEnd::Shutdown);
 }
 dmm::Function DataAccess::meterFunction() const {
-    return meter_.thermocouple() ? dmm::Function::Temperature : dmm::Functions::identify(meter_.latest());
+    if (meter_.thermocouple()) return dmm::Function::Temperature;
+    if (meter_.live().clamp) return dmm::Functions::identify(meter_.live());
+    return dmm::Functions::identify(meter_.latest());
 }
 bool DataAccess::startMeterSession(const dmm::LogSettings &settings) {
     if (!active_ || stopping_ || !meterEnabled()) return false;
-    const auto &reading = meter_.live().primary.quantity == Quantity::Temperature ? meter_.live() : meter_.latest();
+    const auto &reading = meter_.live().primary.quantity == Quantity::Temperature || meter_.live().clamp ? meter_.live() : meter_.latest();
     return session_.begin(settings, reading, meterFunction(), timeUs_, board::Current::Name, thermocoupleType());
 }
 dmm::ThermocoupleType DataAccess::thermocoupleType() const {

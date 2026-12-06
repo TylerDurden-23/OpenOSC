@@ -75,6 +75,19 @@ void Session::thermocouple(bool enabled, uint64_t nowUs) {
     thermocouple_ = enabled;
     resetTemperatureReading(nowUs);
 }
+void Session::configureClamp(ClampSettings settings, uint64_t nowUs) {
+    if (!settings.valid() || settings == clampSettings_) return;
+    const bool active = (clampSettings_.enabled || settings.enabled) && !thermocouple_ && Clamp::applies(latest_);
+    clampSettings_ = settings;
+    if (!active) return;
+    userHold_ = frozen_ = false;
+    relative_.clear();
+    reselect();
+    expire(nowUs);
+    if (latest_.sequence) {
+        shown_ = clampSettings_.enabled ? Clamp::convert(latest_, clampSettings_) : latest_;
+    }
+}
 
 void History::merge(Range &into, const Range &from) {
     if (into.empty()) { into = from; return; }
@@ -213,6 +226,8 @@ bool Session::accept(const uint8_t *packet, size_t bytes, uint64_t timestampUs, 
     // displayed quantity, so HOLD, REL, statistics and history see temperature, not millivolts.
     if (thermocouple_ || candidate.primary.quantity == Quantity::Temperature)
         candidate = asTemperature(candidate, temperatureSettings_, thermocouple_, mcuJunction());
+    else if (clampSettings_.enabled && Clamp::applies(candidate))
+        candidate = Clamp::convert(candidate, clampSettings_);
     // The hold mode sees the packet in the context it settles (before HOLD's stop: a mode's cycle never
     // freezes with the display). While a function command is in flight the hold window cannot use
     // this reading. A local REL that this packet's function change clears does not apply to it.
