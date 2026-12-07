@@ -176,6 +176,14 @@ int Bluetooth::event(ble_gap_event *e, void *context) {
             ble_sm_inject_io(e->passkey.conn_handle, &io);
         }
         break;
+    case BLE_GAP_EVENT_REPEAT_PAIRING: {
+        // Delete stale bond when a previously paired peer forgets its keys and retries pairing.
+        // MITM passkey authentication still protects the new bond.
+        ble_gap_conn_desc info{};
+        if (!ble_gap_conn_find(e->repeat_pairing.conn_handle, &info))
+            ble_store_util_delete_peer(&info.peer_id_addr);
+        return BLE_GAP_REPEAT_PAIRING_RETRY;
+    }
     default: break;
     }
     return 0;
