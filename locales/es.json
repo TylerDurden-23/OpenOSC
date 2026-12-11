@@ -178,7 +178,10 @@
             "short": "Izquierda en menús"
         },
         "settings_swap_ch1_ch2": "Intercambiar CH1/CH2",
-        "settings_adjustment_popups": {"full": "Ventanas emergentes de ajuste", "short": "Emergentes de ajuste"},
+        "settings_adjustment_popups": {
+            "full": "Ventanas emergentes de ajuste",
+            "short": "Emergentes de ajuste"
+        },
         "settings_scope_shortcuts": {
             "full": "Atajos del osciloscopio",
             "short": "Atajos osciloscopio"
@@ -2608,6 +2611,29 @@
             "full": "Generador inactivo: frecuencia sobre el límite del DAC con este reloj",
             "short": "Generador inactivo: frec. > límite DAC"
         },
-        "msg_language_fonts_missing": "No se encontraron las fuentes del idioma; instale el firmware .OSC en Recovery"
+        "msg_language_fonts_missing": "No se encontraron las fuentes del idioma; instale el firmware .OSC en Recovery",
+        "analyze_probe_comp": "Compensar sonda",
+        "probe_comp_title": "COMPENSAR SONDA",
+        "probe_comp_status": "Estado",
+        "probe_comp_edge": "Flanco",
+        "probe_comp_overshoot": "Sobrepico",
+        "probe_comp_amplitude": "Amplitud",
+        "probe_comp_frequency": "Frecuencia",
+        "probe_comp_done": "Listo",
+        "probe_comp_waiting": "Esperando",
+        "probe_comp_flat": "Plano (OK)",
+        "probe_comp_over": "Sobrecomp.",
+        "probe_comp_under": "Subcomp.",
+        "probe_comp_clipped": "Saturado",
+        "probe_comp_wrong_freq": "No es 1 kHz",
+        "probe_comp_mismatch": "Revisar 1x/10x",
+        "probe_comp_connect_notice": "Conecta sonda a salida GEN 1 kHz",
+        "probe_comp_flat_notice": "Plano - sonda compensada",
+        "probe_comp_over_notice": "Sobrecompensada: bajar trimmer",
+        "probe_comp_under_notice": "Subcompensada: subir trimmer",
+        "probe_comp_clipped_notice": "Saturado - revisar 1x/10x",
+        "probe_comp_wrong_freq_notice": "Se espera onda cuadrada 1 kHz",
+        "probe_comp_check_switch": "Revisar selector 1x/10x de sonda",
+        "probe_comp_gen_unavailable": "Generador no disponible"
     }
 }

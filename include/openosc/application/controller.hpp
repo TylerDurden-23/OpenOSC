@@ -175,6 +175,11 @@ private:
     void serviceGainMatchUi(uint32_t now);
     void finishGainMatch(uint32_t now, Tooltip kind, const char *notice, bool returnToSettings = true);
     void showGainMatch();
+    // Analyze > Probe compensation: guided 1 kHz square-wave probe trimmer & self-test assistant.
+    void openProbeCompensation(uint32_t now);
+    [[gnu::noinline]] void probeCompensationKeys(uint32_t keys, uint32_t now);
+    void serviceProbeCompensationUi(uint32_t now);
+    void finishProbeCompensation(uint32_t now, bool returnToAnalyze = true);
 #if OPENOSC_BOARD == 703
     void openInterleaveMatch(uint32_t now);
     void interleaveMatchKeys(uint32_t keys, uint32_t now);
@@ -500,7 +505,7 @@ private:
     bool restoreAuto();
     void serviceInstruments(uint32_t now);
     void queuePlotSave(uint32_t now);
-    enum class Panel { None, Display, Trigger, Frequency, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, Bode, Companion };
+    enum class Panel { None, Display, Trigger, Frequency, Meter, MeterAppearance, MeterHold, MeterVoltageWarning, MeterLog, Sessions, MeterLayout, ScopeLayout, ScopeColors, Analyze, Decoder, Channel, Acquisition, Measurements, Generator, GeneratorLayout, AwgFiles, Confirmation, Images, Captures, Zero, InterleaveMatch, GainMatch, ProbeCompensation, Bode, Companion };
     Panel panel_ = Panel::None;
     // Menus over SCPI (GitHub #333, remote/menus.cpp): a host reads a menu's row by its token and sets it
     // through the panel's own list and apply path (MenuRows), and runs Analyze's and the Bode panel's

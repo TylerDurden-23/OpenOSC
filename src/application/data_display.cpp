@@ -43,6 +43,7 @@ void ApplicationController::pauseHiddenCapture(uint32_t now, bool enumerating) {
         || (panel_ == Panel::InterleaveMatch && interleaveMatch_.step() == calibration::InterleaveMatchWizard::Step::Measuring)
 #endif
         || panel_ == Panel::GainMatch // Live capture is the wizard's source.
+        || panel_ == Panel::ProbeCompensation // Live 1 kHz square capture is the wizard's source.
         || bodeRunning() // A sweep takes records behind its own plot.
         ;
     if (uiReady_ && view_.overlayActive() && !wirelessIdle && !data_.zeroBusy() && !measuring && !autoBusy() &&
@@ -201,7 +202,7 @@ void ApplicationController::displayData(uint32_t now) {
     if (uint32_t(now - dataAt_) < interval) return;
     // Bode (#72): the sweep's own service takes its records; no readouts, no decoder, no trace meanwhile.
     if (state_.settingsOpen || panel_==Panel::Images || panel_==Panel::Captures || panel_==Panel::Sessions || panel_==Panel::AwgFiles || panel_==Panel::Zero || panel_==Panel::InterleaveMatch || panel_==Panel::GainMatch ||
-        panel_==Panel::Bode) {
+        panel_==Panel::ProbeCompensation || panel_==Panel::Bode) {
         readouts_.suspend(data_); // Not serviced while this lasts: no background lease is kept.
         dataAt_ = now;
         if (state_.mode == MeasurementMode::Oscilloscope) {

@@ -1711,6 +1711,29 @@
         "msg_language_fonts_missing": {
             "full": "Polices de langue absentes ; installer le micrologiciel .OSC via Recovery",
             "note": "The font pack (/openosc/FONTS) of this firmware is missing or damaged. Localized fonts stay unavailable until Recovery installs the firmware .OSC again."
-        }
+        },
+        "analyze_probe_comp": "Compensation sonde",
+        "probe_comp_title": "COMPENSATION SONDE",
+        "probe_comp_status": "Statut",
+        "probe_comp_edge": "Front",
+        "probe_comp_overshoot": "Depassement",
+        "probe_comp_amplitude": "Amplitude",
+        "probe_comp_frequency": "Frequence",
+        "probe_comp_done": "Termine",
+        "probe_comp_waiting": "Attente",
+        "probe_comp_flat": "Plat (OK)",
+        "probe_comp_over": "Surcomp.",
+        "probe_comp_under": "Sous-comp.",
+        "probe_comp_clipped": "Sature",
+        "probe_comp_wrong_freq": "Pas 1 kHz",
+        "probe_comp_mismatch": "Verifier 1x/10x",
+        "probe_comp_connect_notice": "Brancher sonde sur sortie GEN 1 kHz",
+        "probe_comp_flat_notice": "Plat - sonde compensee",
+        "probe_comp_over_notice": "Surcompensee: reduire trimmer",
+        "probe_comp_under_notice": "Sous-compensee: augmenter trimmer",
+        "probe_comp_clipped_notice": "Sature - verifier 1x/10x",
+        "probe_comp_wrong_freq_notice": "Signal carre 1 kHz attendu",
+        "probe_comp_check_switch": "Verifier commutateur 1x/10x",
+        "probe_comp_gen_unavailable": "Generateur indisponible"
     }
 }

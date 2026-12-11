@@ -84,7 +84,7 @@ bool write(const MenuRequest &request) { return request.op == MenuRequest::Op::W
 
 bool ApplicationController::remoteBusy() const {
     return shutdown_ != Shutdown::None || bodeOwns() || data_.zeroBusy() || data_.interleaveMeasurement().active() || autoBusy() ||
-           panel_ == Panel::GainMatch || panel_ == Panel::InterleaveMatch;
+           panel_ == Panel::GainMatch || panel_ == Panel::InterleaveMatch || panel_ == Panel::ProbeCompensation;
 }
 void ApplicationController::cancelPanelEdit(Panel panel, ui::PropertyList &list) {
     if (panel_ == panel && navigator_.mode() != ui::PropertyNavigator::Mode::Browse) navigator_.cancel(list);

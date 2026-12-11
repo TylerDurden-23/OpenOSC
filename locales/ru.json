@@ -133,7 +133,10 @@
             "short": "Влево в меню"
         },
         "settings_swap_ch1_ch2": "Поменять CH1/CH2",
-        "settings_adjustment_popups": {"full": "Всплывающие значения настройки", "short": "Всплывающие значения"},
+        "settings_adjustment_popups": {
+            "full": "Всплывающие значения настройки",
+            "short": "Всплывающие значения"
+        },
         "settings_scope_shortcuts": {
             "full": "Быстрые клавиши осциллографа",
             "short": "Клавиши осциллографа"
@@ -1751,6 +1754,29 @@
         "generator_fault_underrun": "Генератор остановлен: опустошение ЦАП",
         "generator_fault_transfer": "Генератор остановлен: ошибка передачи DMA",
         "generator_fault_limit": "Генератор выключен: частота выше предела ЦАП для этого такта",
-        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery"
+        "msg_language_fonts_missing": "Шрифты языка не найдены; установите прошивку .OSC в Recovery",
+        "analyze_probe_comp": "Компенсация щупа",
+        "probe_comp_title": "КОМПЕНСАЦИЯ ЩУПА",
+        "probe_comp_status": "Статус",
+        "probe_comp_edge": "Фронт",
+        "probe_comp_overshoot": "Выброс",
+        "probe_comp_amplitude": "Амплитуда",
+        "probe_comp_frequency": "Частота",
+        "probe_comp_done": "Готово",
+        "probe_comp_waiting": "Ожидание",
+        "probe_comp_flat": "Норма (OK)",
+        "probe_comp_over": "Перекомп.",
+        "probe_comp_under": "Недокомп.",
+        "probe_comp_clipped": "Клиппинг",
+        "probe_comp_wrong_freq": "Не 1 кГц",
+        "probe_comp_mismatch": "Проверьте 1x/10x",
+        "probe_comp_connect_notice": "Подключите щуп к выходу GEN 1 кГц",
+        "probe_comp_flat_notice": "Норма - щуп скомпенсирован",
+        "probe_comp_over_notice": "Перекомпенсация: уменьшите триммер",
+        "probe_comp_under_notice": "Недокомпенсация: увеличьте триммер",
+        "probe_comp_clipped_notice": "Перегрузка - проверьте 1x/10x",
+        "probe_comp_wrong_freq_notice": "Ожидается меандр 1 кГц",
+        "probe_comp_check_switch": "Проверьте переключатель 1x/10x",
+        "probe_comp_gen_unavailable": "Генератор недоступен"
     }
 }

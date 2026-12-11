@@ -181,6 +181,7 @@ void ApplicationController::serviceMcuTemperature(uint32_t now) {
         serviceZeroUi(now);
         serviceInterleaveOffsetUi(now);
         serviceGainMatchUi(now);
+        serviceProbeCompensationUi(now);
 #if OPENOSC_BOARD == 703
         serviceInterleaveMatchUi(now);
 #endif
@@ -339,6 +340,7 @@ void ApplicationController::powerOff(uint32_t now) {
     applyBrightness();
     if (panel_==Panel::Zero) data_.cancelZero(now);
     if (panel_ == Panel::GainMatch) finishGainMatch(now, Tooltip::Done, nullptr, false);
+    if (panel_ == Panel::ProbeCompensation) finishProbeCompensation(now, false);
 #if OPENOSC_BOARD == 703
     if (panel_ == Panel::InterleaveMatch) finishInterleaveMatch(now, Tooltip::Done, nullptr, false);
 #endif
@@ -359,6 +361,7 @@ void ApplicationController::onKeys(const KeyEvents& events, uint32_t now) {
     if (events.longPress & Keypad::Relative) { powerOff(now); return; }
     if (panel_==Panel::Zero) { zeroKeys(keys,now); return; }
     if (panel_ == Panel::GainMatch) { gainMatchKeys(keys, now); return; }
+    if (panel_ == Panel::ProbeCompensation) { probeCompensationKeys(keys, now); return; }
 #if OPENOSC_BOARD == 703
     if (panel_ == Panel::InterleaveMatch) { interleaveMatchKeys(keys, now); return; }
 #endif
