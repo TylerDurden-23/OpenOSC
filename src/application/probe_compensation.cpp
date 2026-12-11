@@ -34,11 +34,13 @@ ScopeRequest compensationRequest(unsigned channel, bool tenX) {
     r.frontend.enabled[0] = ch == 0;
     r.frontend.enabled[1] = ch == 1;
     r.frontend.coupling[0] = r.frontend.coupling[1] = scope::Coupling::Dc;
-    r.frontend.position[0] = r.frontend.position[1] = 80;
+    // Shift 0 V down by ~1.5 div so a unipolar 0..3.0 V 1 kHz PWM square wave is centered on
+    // the ADC (-1.5..+1.5 div at 1 V/div) and trigger level 0 sits at the +1.5 V midpoint.
+    r.frontend.position[0] = r.frontend.position[1] = 110;
     unsigned rangeIdx = 0;
-    // 500 mV/div at the probe tip fits a ~3 Vpp square wave across ~6 divisions:
-    // 50 mV/div physical range for 10:1, 500 mV/div physical range for 1:1.
-    scope::VoltageRanges::index(tenX ? 50 : 500, rangeIdx);
+    // 1 V/div at the probe tip fits 0..3.3 V with generous overshoot headroom:
+    // 100 mV/div physical range for 10:1, 1000 mV/div physical range for 1:1.
+    scope::VoltageRanges::index(tenX ? 100 : 1000, rangeIdx);
     r.frontend.range[0] = r.frontend.range[1] = rangeIdx;
     r.probeNumerator[0] = r.probeNumerator[1] = tenX ? 10 : 1;
     r.probeDenominator[0] = r.probeDenominator[1] = 1;

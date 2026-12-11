@@ -23,7 +23,7 @@ public:
     static constexpr double MaxFrequencyHz = 1300.0;
     static constexpr int MinimumSpanCodes = 20;
     static constexpr int RailCode = 125;
-    static constexpr uint32_t MaxAnalyzedPoints = 16384;
+    static constexpr uint32_t MaxAnalyzedPoints = 65536;
 
     struct Reading {
         Status status = Status::Waiting;
