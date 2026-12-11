@@ -16,6 +16,11 @@ void ApplicationView::properties(const ui::PropertyList &properties, unsigned se
 }
 void ApplicationView::properties(const ui::PropertyList &properties, const ui::PropertyNavigator &navigator) {
     menuFrame(properties.title(), true, true);
+    uint32_t bgRgb = 0;
+    if (properties.backgroundColor(bgRgb)) {
+        lv_obj_set_style_bg_color(menu_, lv_color_hex(bgRgb), 0);
+        lv_obj_set_style_bg_opa(menu_, LV_OPA_COVER, 0);
+    }
     // The panel's own card (its role, whatever its title says in the language in force), else F4
     // (Analyze) on the Scope and F3 (Params) on the generator.
     const int key = properties.softKey();

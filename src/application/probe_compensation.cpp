@@ -88,6 +88,7 @@ void ApplicationController::openProbeCompensation(uint32_t now) {
     s.active = true;
     const ui::ProbeCompensationProperties rows(s.analyzer, view_.channelView());
     openPanel(Panel::ProbeCompensation, rows, ui::ProbeCompensationProperties::Done);
+    view_.notify(Tooltip::Usage, tr(TextId::ProbeCompIntroToast), now);
 }
 
 void ApplicationController::finishProbeCompensation(uint32_t now, bool returnToAnalyze) {

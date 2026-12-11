@@ -1727,13 +1727,14 @@
         "probe_comp_clipped": "Sature",
         "probe_comp_wrong_freq": "Pas 1 kHz",
         "probe_comp_mismatch": "Verifier 1x/10x",
-        "probe_comp_connect_notice": "Brancher sonde sur sortie GEN 1 kHz",
+        "probe_comp_connect_notice": "Signal 1 kHz actif sur GEN. Branchez la sonde et reglez jusqu au vert.",
         "probe_comp_flat_notice": "Plat - sonde compensee",
         "probe_comp_over_notice": "Surcompensee: reduire trimmer",
         "probe_comp_under_notice": "Sous-compensee: augmenter trimmer",
         "probe_comp_clipped_notice": "Sature - verifier 1x/10x",
         "probe_comp_wrong_freq_notice": "Signal carre 1 kHz attendu",
         "probe_comp_check_switch": "Verifier commutateur 1x/10x",
-        "probe_comp_gen_unavailable": "Generateur indisponible"
+        "probe_comp_gen_unavailable": "Generateur indisponible",
+        "probe_comp_intro_toast": "GEN 1 kHz actif: branchez la sonde"
     }
 }

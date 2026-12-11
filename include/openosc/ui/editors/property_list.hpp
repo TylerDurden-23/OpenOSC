@@ -44,6 +44,8 @@ public:
     // numbers: the colour they make). False, the default: no sample, the row is drawn as before.
     virtual bool optionSwatch(unsigned, unsigned, uint32_t &) const { return false; }
     virtual bool valueSwatch(unsigned, uint32_t &) const { return false; }
+    // Optional panel background color (0x00RRGGBB) for status-driven wizards; false keeps theme panel.
+    virtual bool backgroundColor(uint32_t &) const { return false; }
     // Number: its value, and setting it back to one it had (cancel); the slider range where it has one.
     virtual int32_t number(unsigned) const { return 0; }
     virtual void setNumber(unsigned, int32_t) {}

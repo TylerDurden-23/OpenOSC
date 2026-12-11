@@ -1822,13 +1822,14 @@
         "probe_comp_clipped": "Кліпінг",
         "probe_comp_wrong_freq": "Не 1 кГц",
         "probe_comp_mismatch": "Перевірте 1x/10x",
-        "probe_comp_connect_notice": "Підключіть щуп до виходу GEN 1 кГц",
+        "probe_comp_connect_notice": "Меандр 1 кГц на GEN активний. Підключіть щуп і крутіть тример до зеленого.",
         "probe_comp_flat_notice": "Норма - щуп скомпенсовано",
         "probe_comp_over_notice": "Перекомпенсація: зменште тример",
         "probe_comp_under_notice": "Недокомпенсація: збільште тример",
         "probe_comp_clipped_notice": "Перевантаження - перевірте 1x/10x",
         "probe_comp_wrong_freq_notice": "Очікується меандр 1 кГц",
         "probe_comp_check_switch": "Перевірте перемикач 1x/10x",
-        "probe_comp_gen_unavailable": "Генератор недоступний"
+        "probe_comp_gen_unavailable": "Генератор недоступний",
+        "probe_comp_intro_toast": "GEN 1 кГц увімк.: підключіть щуп"
     }
 }

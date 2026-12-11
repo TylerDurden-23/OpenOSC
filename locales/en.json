@@ -2018,13 +2018,14 @@
         "probe_comp_clipped": "Clipped",
         "probe_comp_wrong_freq": "Not 1 kHz",
         "probe_comp_mismatch": "Check 1x/10x",
-        "probe_comp_connect_notice": "Connect probe to 1 kHz GEN output",
+        "probe_comp_connect_notice": "1 kHz square active on GEN. Connect probe and turn trimmer until green.",
         "probe_comp_flat_notice": "Flat - probe compensated",
         "probe_comp_over_notice": "Over-compensated: turn trimmer down",
         "probe_comp_under_notice": "Under-compensated: turn trimmer up",
         "probe_comp_clipped_notice": "Signal clipped - check 1x/10x switch",
         "probe_comp_wrong_freq_notice": "Expected 1 kHz square wave",
         "probe_comp_check_switch": "Amplitude off - check probe 1x/10x",
-        "probe_comp_gen_unavailable": "Signal generator unavailable"
+        "probe_comp_gen_unavailable": "Signal generator unavailable",
+        "probe_comp_intro_toast": "1 kHz GEN on: connect probe, trim until green"
     }
 }

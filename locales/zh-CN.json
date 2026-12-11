@@ -1551,13 +1551,14 @@
         "probe_comp_clipped": "削波",
         "probe_comp_wrong_freq": "非 1 kHz",
         "probe_comp_mismatch": "检查 1x/10x",
-        "probe_comp_connect_notice": "将探头接到 1 kHz 信号源输出",
+        "probe_comp_connect_notice": "GEN 已输出 1 kHz 方波，请接上探头并调节补偿电容直到变绿。",
         "probe_comp_flat_notice": "平坦 - 探头已补偿",
         "probe_comp_over_notice": "过补偿: 调小补偿电容",
         "probe_comp_under_notice": "欠补偿: 调大补偿电容",
         "probe_comp_clipped_notice": "信号削波 - 检查 1x/10x 档位",
         "probe_comp_wrong_freq_notice": "需要 1 kHz 方波信号",
         "probe_comp_check_switch": "幅度异常 - 检查探头 1x/10x",
-        "probe_comp_gen_unavailable": "信号源不可用"
+        "probe_comp_gen_unavailable": "信号源不可用",
+        "probe_comp_intro_toast": "1 kHz 信号源已开：接探头调至绿色"
     }
 }

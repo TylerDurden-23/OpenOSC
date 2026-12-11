@@ -1686,13 +1686,14 @@
         "probe_comp_clipped": "Uebersteuert",
         "probe_comp_wrong_freq": "Nicht 1 kHz",
         "probe_comp_mismatch": "1x/10x pruefen",
-        "probe_comp_connect_notice": "Tastkopf an 1 kHz GEN anschliessen",
+        "probe_comp_connect_notice": "1 kHz Rechteck an GEN aktiv. Tastkopf anschliessen und bis Gruen abgleichen.",
         "probe_comp_flat_notice": "Flach - Tastkopf abgeglichen",
         "probe_comp_over_notice": "Ueberkompensiert: Trimmer verringern",
         "probe_comp_under_notice": "Unterkompensiert: Trimmer erhoehen",
         "probe_comp_clipped_notice": "Uebersteuert - 1x/10x pruefen",
         "probe_comp_wrong_freq_notice": "1 kHz Rechteck erwartet",
         "probe_comp_check_switch": "Amplitude passt nicht - 1x/10x pruefen",
-        "probe_comp_gen_unavailable": "Signalgenerator nicht verfuegbar"
+        "probe_comp_gen_unavailable": "Signalgenerator nicht verfuegbar",
+        "probe_comp_intro_toast": "1 kHz GEN ein: Tastkopf bis Gruen abgleichen"
     }
 }

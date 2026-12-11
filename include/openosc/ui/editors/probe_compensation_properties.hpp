@@ -16,6 +16,7 @@ public:
 
     const char *title() const override { return tr(TextId::ProbeCompTitle); }
     const char *notice() const override;
+    bool backgroundColor(uint32_t &rgb) const override;
     unsigned count() const override { return Count; }
     PropertyKind kind(unsigned row) const override;
     TextId nameId(unsigned row) const override;

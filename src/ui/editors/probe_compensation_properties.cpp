@@ -2,6 +2,7 @@
 #include "openosc/data/decimal.hpp"
 #include "openosc/i18n/text.hpp"
 #include "openosc/ui/scope/format.hpp"
+#include <cmath>
 #include <cstdio>
 
 namespace openosc::ui {
@@ -20,6 +21,31 @@ const char *ProbeCompensationProperties::notice() const {
     case Status::Flat: return tr(TextId::ProbeCompFlatNotice);
     default: return tr(TextId::ProbeCompConnectNotice);
     }
+}
+
+bool ProbeCompensationProperties::backgroundColor(uint32_t &rgb) const {
+    constexpr uint32_t GreenBg = 0x115226;  // Flat / compensated
+    constexpr uint32_t YellowBg = 0x6E5008; // Close to compensated
+    constexpr uint32_t RedBg = 0x6B1414;    // Way out / clipped / mismatch
+    constexpr double CloseEdgePercent = 8.0;
+    constexpr double CloseOvershootPercent = 12.0;
+
+    const auto &r = analyzer_.reading();
+    if (r.status == Status::Waiting) return false;
+    if (r.status == Status::Clipped || r.status == Status::WrongFrequency || (r.probeMismatch && r.valid)) {
+        rgb = RedBg;
+        return true;
+    }
+    if (r.status == Status::Flat) {
+        rgb = GreenBg;
+        return true;
+    }
+    if (std::fabs(r.edgeDeltaPercent) <= CloseEdgePercent && r.overshootPercent <= CloseOvershootPercent) {
+        rgb = YellowBg;
+        return true;
+    }
+    rgb = RedBg;
+    return true;
 }
 
 PropertyKind ProbeCompensationProperties::kind(unsigned row) const {

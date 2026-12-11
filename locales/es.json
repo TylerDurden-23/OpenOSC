@@ -2627,13 +2627,14 @@
         "probe_comp_clipped": "Saturado",
         "probe_comp_wrong_freq": "No es 1 kHz",
         "probe_comp_mismatch": "Revisar 1x/10x",
-        "probe_comp_connect_notice": "Conecta sonda a salida GEN 1 kHz",
+        "probe_comp_connect_notice": "Onda 1 kHz activa en GEN. Conecta sonda y ajusta hasta verde.",
         "probe_comp_flat_notice": "Plano - sonda compensada",
         "probe_comp_over_notice": "Sobrecompensada: bajar trimmer",
         "probe_comp_under_notice": "Subcompensada: subir trimmer",
         "probe_comp_clipped_notice": "Saturado - revisar 1x/10x",
         "probe_comp_wrong_freq_notice": "Se espera onda cuadrada 1 kHz",
         "probe_comp_check_switch": "Revisar selector 1x/10x de sonda",
-        "probe_comp_gen_unavailable": "Generador no disponible"
+        "probe_comp_gen_unavailable": "Generador no disponible",
+        "probe_comp_intro_toast": "GEN 1 kHz activo: conecta sonda y ajusta"
     }
 }
